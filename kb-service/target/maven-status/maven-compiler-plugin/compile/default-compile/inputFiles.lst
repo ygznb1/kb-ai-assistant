@@ -1,0 +1,9 @@
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\config\MybatisPlusConfig.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\config\OpenApiConfig.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\controller\DocumentController.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\entity\KbDocument.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\feign\AgentClient.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\KbServiceApplication.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\mapper\KbDocumentMapper.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\service\DocumentService.java
+E:\Webproject\trae_project\kb-ai-assistant\kb-service\src\main\java\com\kbai\service\service\impl\DocumentServiceImpl.java

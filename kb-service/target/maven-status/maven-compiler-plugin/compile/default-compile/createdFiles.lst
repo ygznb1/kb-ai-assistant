@@ -1,0 +1,10 @@
+com\kbai\service\entity\KbDocument.class
+com\kbai\service\mapper\KbDocumentMapper.class
+com\kbai\service\service\impl\DocumentServiceImpl.class
+com\kbai\service\KbServiceApplication.class
+com\kbai\service\config\MybatisPlusConfig.class
+com\kbai\service\config\MybatisPlusConfig$1.class
+com\kbai\service\config\OpenApiConfig.class
+com\kbai\service\service\DocumentService.class
+com\kbai\service\controller\DocumentController.class
+com\kbai\service\feign\AgentClient.class

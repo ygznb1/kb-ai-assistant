@@ -1,0 +1,71 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: kb-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    gateway:
+      server:
+        webflux:
+          # 服务发现自动路由（也可与下面的显式路由并存）
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            # 知识库服务：文档管理
+            - id: kb-service
+              uri: lb://kb-service
+              predicates:
+                - Path=/api/doc/**
+            # 知识库服务：对话代理 + 对话日志
+            - id: kb-service-chat
+              uri: lb://kb-service
+              predicates:
+                - Path=/api/chat/**
+            # AI Agent 服务：SSE 流式对话 + 知识入库
+            - id: kb-agent-service
+              uri: lb://kb-agent-service
+              predicates:
+                - Path=/api/agent/**
+            # Knife4j 文档资源路由 - kb-service
+            - id: kb-service-doc
+              uri: lb://kb-service
+              predicates:
+                - Path=/kb-service/v3/api-docs/**,/kb-service/doc.html,/kb-service/swagger-ui/**,/kb-service/webjars/**
+              filters:
+                - StripPrefix=1
+            # Knife4j 文档资源路由 - kb-agent-service
+            - id: kb-agent-service-doc
+              uri: lb://kb-agent-service
+              predicates:
+                - Path=/kb-agent-service/v3/api-docs/**,/kb-agent-service/doc.html,/kb-agent-service/swagger-ui/**,/kb-agent-service/webjars/**
+              filters:
+                - StripPrefix=1
+
+# Knife4j 网关聚合文档
+knife4j:
+  gateway:
+    enable: true
+    # 自动从注册中心发现服务
+    discover:
+      enabled: true
+      # 仅聚合以下服务（排除网关自身）
+      excluded-services:
+        - kb-gateway
+    # 聚合文档排序
+    strategy: discover
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+logging:
+  level:
+    com.kbai.gateway: info
+    org.springframework.cloud.gateway.server.webflux: info

@@ -1,0 +1,7 @@
+com\kbai\common\dto\IngestRequest.class
+com\kbai\common\dto\ChatRequest.class
+com\kbai\common\result\Result.class
+com\kbai\common\result\ResultCode.class
+com\kbai\common\dto\DocumentDTO.class
+com\kbai\common\dto\ChatResponse.class
+com\kbai\common\dto\IngestResponse.class

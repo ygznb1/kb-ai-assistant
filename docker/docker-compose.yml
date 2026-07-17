@@ -1,0 +1,33 @@
+name: kb-ai-assistant
+
+services:
+  # Nacos 配置中心 + 服务发现（standalone 模式，开发环境关闭鉴权以保证可启动）
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: kb-nacos
+    environment:
+      - MODE=standalone
+      - NACOS_AUTH_ENABLE=false
+      - JVM_XMS=512m
+      - JVM_XMX=512m
+      - JVM_XMN=256m
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8848/nacos/v1/console/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+# 说明：
+# 1. MySQL / Redis Stack / Ollama 均已在本地运行（非容器编排），故未纳入此 compose。
+#    - MySQL: 原生服务 localhost:3306
+#    - Redis Stack: 容器 "Redis"（redis/redis-stack-server），端口映射 6700:6379（6379 被 Hyper-V 保留）
+#    - Ollama: 本地已安装（备用，主模型走 DashScope）
+# 2. 若需开启 Nacos 鉴权，设置：
+#      NACOS_AUTH_ENABLE=true
+#      NACOS_AUTH_TOKEN=（>=32字节的 base64 字符串）
+#      NACOS_AUTH_IDENTITY_KEY=serverIdentity
+#      NACOS_AUTH_IDENTITY_VALUE=security

@@ -1,0 +1,6 @@
+com\kbai\agent\KbAgentServiceApplication.class
+com\kbai\agent\controller\AgentController.class
+com\kbai\agent\tool\KnowledgeSearchTool.class
+com\kbai\agent\config\KbAgentConfig.class
+com\kbai\agent\tool\KnowledgeSearchInput.class
+com\kbai\agent\config\OpenApiConfig.class
