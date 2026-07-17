@@ -381,4 +381,5 @@ kb-ai-assistant/
 - **自动标题**：会话标题自动取首条用户消息前 20 字。
 #   k b - a i - a s s i s t a n t  
  #   k b - a i - a s s i s t a n t  
+ #   k b - a i - a s s i s t a n t  
  
